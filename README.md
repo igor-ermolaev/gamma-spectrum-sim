@@ -1,2 +1,26 @@
 # gamma-spectrum-sim
-Learning project: simulating and analyzing gamma spectra and detector coincidences in Python.
+
+A from-scratch simulation of a gamma spectrum (Cs-137, Co-60, K-40) used to practice energy calibration, peak fitting, and coincidence counting, and to check each result against a known formula or value.
+
+**Status:** early learning project, in progress. See the checklist below.
+
+## Why this exists
+
+I'm a high school senior heading into a physics major. I built this to learn the basics of detector data analysis: how counts, channels, and energies relate, how Poisson noise limits a measurement, and how to test whether a fit is trustworthy. It is not a model of any specific detector.
+
+## Plan
+
+- [ ] **Step 1: Simulate a spectrum.** Gaussian peaks plus smooth background, Poisson noise, linear energy-to-channel relation.
+- [ ] **Step 2: Energy calibration.** Find peaks in channel space, match to known energies, linear fit, check residuals.
+- [ ] **Step 3: Peak fitting and validation.** Fit with `scipy.optimize.curve_fit`, repeat on 1,000 simulated spectra, check the fit area is unbiased and the ±1σ interval covers the true value about 68% of the time.
+- [ ] **Step 4: Coincidences.** Two Poisson detectors plus a cascade source; check the accidental rate against 2τR₁R₂.
+- [ ] **Step 5: Write-up.** One page, four plots, what I validated, and what failed first.
+
+## What this reproduces
+
+Each step is checked against something known:
+
+| Step | Check |
+|---|---|
+| 1 | Peaks appear at the input line energies; noise scatter is about √N per channel |
+| 2 | Calibration recovers the
