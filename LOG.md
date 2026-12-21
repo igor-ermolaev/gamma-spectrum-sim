@@ -2,9 +2,9 @@
 
 One row per session. Be specific, and keep "Help I used" literally true.
 
-| Date | Time | Step | What I did | What confused me | Help I used |
+| Date | Time | Step | What I did | What confused me | Sources Used |
 |---|---|---|---|---|---|
-| 2026-12-21 | [ ] h | 0 | Planned the project; set up the repo, README, and this log | [e.g. how to structure the README] | Claude suggested the step breakdown and drafted the README and log templates. I will edit both to match what I actually do. |
+| 2026-12-21 | [ ] h | 0 | Planned the project; set up the repo, README, and this log | [e.g. how to structure the README] | used NNDC to look up energy levels of differnt isotopes |
 | [date] | [ ] h | 1 | | | |
 | [date] | [ ] h | 1 | | | |
 | [date] | [ ] h | 2 | | | |
