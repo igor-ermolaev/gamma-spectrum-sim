@@ -23,4 +23,42 @@ Each step is checked against something known:
 | Step | Check |
 |---|---|
 | 1 | Peaks appear at the input line energies; noise scatter is about √N per channel |
-| 2 | Calibration recovers the
+| 2 | Calibration recovers the gain and offset I put in; residuals are random |
+| 3 | Fit area averages to the true area; about 68% coverage at ±1σ |
+| 4 | Accidental coincidence rate matches 2τR₁R₂ (confirmed independently) |
+
+Results will be filled in as each step is completed.
+
+## Line energies used
+
+| Source | Energy (keV) |
+|---|---|
+| Cs-137 (Ba-137m) | [look up] |
+| Co-60 | [look up] and [look up] |
+| K-40 | [look up] |
+
+Source: [cite NNDC or LNHB here, with the date you looked it up]
+
+## Known simplifications
+
+- One constant FWHM for all peaks (real detectors' resolution varies with energy).
+- Background is a smooth exponential. No Compton continuum, backscatter peak, escape peaks, or summing.
+- Peaks are modeled as pure Gaussians.
+- Detectors are idealized: no dead time, no efficiency curve.
+- [add more as I find them]
+
+## Setup
+
+```
+pip install numpy scipy matplotlib
+```
+
+[Add how to run each script once they exist.]
+
+## Files
+
+[TBD]
+
+## Limitations
+
+I am early in my training. This repo shows that I can build and test a small analysis from scratch, not that I understand detector physics in depth.
