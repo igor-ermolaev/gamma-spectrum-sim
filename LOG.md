@@ -1,6 +1,5 @@
 # Project Log
 
-One row per session. Be specific, and keep "Help I used" literally true.
 
 | Date | Time | Step | What I did | What confused me | Sources Used |
 |---|---|---|---|---|---|
