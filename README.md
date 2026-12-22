@@ -2,7 +2,7 @@
 
 A from-scratch simulation of a gamma spectrum (Cs-137, Co-60, K-40) used to practice energy calibration, peak fitting, and coincidence counting, and to check each result against a known formula or value.
 
-**Status:** early learning project, in progress. Steps 1 and 2 are done. See the checklist below.
+**Status:** early learning project, in progress. Steps 1 to 3 are done. See the checklist below.
 
 ## Why this exists
 
@@ -16,7 +16,7 @@ Claude (an AI assistant) wrote the code in small pieces. I made the main design 
 
 - [x] **Step 1: Simulate a spectrum.** Gaussian peaks plus smooth background, Poisson noise, linear energy-to-channel relation.
 - [x] **Step 2: Energy calibration.** Find peaks in channel space, match to known energies, linear fit, check residuals.
-- [ ] **Step 3: Peak fitting and validation.** Fit with `scipy.optimize.curve_fit`, repeat on 1,000 simulated spectra, check the fit area is unbiased and the ±1σ interval covers the true value about 68% of the time.
+- [x] **Step 3: Peak fitting and validation.** Fit with `scipy.optimize.curve_fit`, repeat on 1,000 simulated spectra, check the fit area is unbiased and the ±1σ interval covers the true value about 68% of the time.
 - [ ] **Step 4: Coincidences.** Two Poisson detectors plus a cascade source; check the accidental rate against 2τR₁R₂.
 - [ ] **Step 5: Write-up.** One page, four plots, what I validated, and what failed first.
 
@@ -31,7 +31,8 @@ Each step is checked against something known:
 | 1 | Noise scatter is about √N | 9.87 for 100 expected counts (√100 = 10) |
 | 2 | Calibration recovers the gain I put in (0.8 keV/channel) | 0.80004 ± 0.00007 |
 | 2 | Calibration recovers the offset I put in (5.0 keV) | 4.965 ± 0.088 keV |
-| 3 | Fit area averages to the true area; about 68% coverage at ±1σ | Not done yet |
+| 3 | Fit area averages to the true area | Within 2 counts for all four peaks (true areas 3,000 to 6,000), which is inside the ±2 to 3 count uncertainty of the test |
+| 3 | True area is inside the ±1σ error bar about 68% of the time | 68.5% over all four peaks (65.9% to 72.4% for single peaks) |
 | 4 | Accidental coincidence rate matches 2τR₁R₂ | Not done yet |
 
 The Step 2 numbers come from one simulated spectrum, using all four peaks. The largest residual is 0.037 keV. Four points are too few to show whether the residuals are really random.
@@ -39,6 +40,19 @@ The Step 2 numbers come from one simulated spectrum, using all four peaks. The l
 ![Simulated spectrum](step1_spectrum.png)
 
 ![Calibration line and residuals](step2_calibration.png)
+
+### Step 3: which background shape?
+
+Each peak sits on a background, and the fit has to assume a shape for it. I compared a straight line, polynomials of degree 2 and 3, and an exponential on the same 1,000 spectra.
+
+- With a narrow fit (25 channels on each side), the straight line and the exponential tie, with an average error bar of 1.73% of the true area. Degrees 2 and 3 give the right areas too, but larger error bars (about 2.2%).
+- With a wide fit around Cs-137 (400 channels on each side), the straight line comes out 60 counts too low and its error bars contain the truth only 56% of the time. The exponential stays accurate.
+
+I used the exponential for the main result because it stays accurate however wide the fit is. This is easier here than in a real measurement: I knew the true shape because the simulation uses it.
+
+![Error bar test and background comparison](step3_validation.png)
+
+![Straight line and exponential as the fit gets wider](step3_window_test.png)
 
 ## Line energies used
 
@@ -64,9 +78,11 @@ Source for the confirmed values: National Nuclear Data Center (NNDC), NuDat 3.0,
 pip install numpy scipy matplotlib
 python step1_simulate.py
 python step2_calibrate.py
+python step3_validate.py
+python step3_window_test.py
 ```
 
-Keep both scripts in the same folder, because Step 2 uses Step 1.
+Keep the scripts in the same folder, because later steps use earlier ones. Each Step 3 script takes about a minute.
 
 ## Files
 
@@ -76,6 +92,10 @@ Keep both scripts in the same folder, because Step 2 uses Step 1.
 | `step1_spectrum.png` | Plot made by Step 1 |
 | `step2_calibrate.py` | Finds the peaks and fits the calibration line |
 | `step2_calibration.png` | Plot made by Step 2 |
+| `step3_validate.py` | Fits 1,000 spectra and checks the areas and error bars |
+| `step3_validation.png` | Plot made by `step3_validate.py` |
+| `step3_window_test.py` | Compares two background shapes as the fit gets wider |
+| `step3_window_test.png` | Plot made by `step3_window_test.py` |
 | `LOG.md` | What I did, what confused me, and what help I used |
 
 ## Limitations
