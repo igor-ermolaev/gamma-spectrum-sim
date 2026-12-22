@@ -2,7 +2,7 @@
 
 A from-scratch simulation of a gamma spectrum (Cs-137, Co-60, K-40) used to practice energy calibration, peak fitting, and coincidence counting, and to check each result against a known formula or value.
 
-**Status:** early learning project, in progress. Steps 1 to 3 are done. See the checklist below.
+**Status:** early learning project, in progress. Steps 1 to 4 are done. See the checklist below.
 
 ## Why this exists
 
@@ -17,7 +17,7 @@ Claude (an AI assistant) wrote the code in small pieces. I made the main design 
 - [x] **Step 1: Simulate a spectrum.** Gaussian peaks plus smooth background, Poisson noise, linear energy-to-channel relation.
 - [x] **Step 2: Energy calibration.** Find peaks in channel space, match to known energies, linear fit, check residuals.
 - [x] **Step 3: Peak fitting and validation.** Fit with `scipy.optimize.curve_fit`, repeat on 1,000 simulated spectra, check the fit area is unbiased and the ±1σ interval covers the true value about 68% of the time.
-- [ ] **Step 4: Coincidences.** Two Poisson detectors plus a cascade source; check the accidental rate against 2τR₁R₂.
+- [x] **Step 4: Coincidences.** Two Poisson detectors plus a cascade source; check the accidental rate against 2τR₁R₂.
 - [ ] **Step 5: Write-up.** One page, four plots, what I validated, and what failed first.
 
 ## Results so far
@@ -33,7 +33,8 @@ Each step is checked against something known:
 | 2 | Calibration recovers the offset I put in (5.0 keV) | 4.965 ± 0.088 keV |
 | 3 | Fit area averages to the true area | Within 2 counts for all four peaks (true areas 3,000 to 6,000), which is inside the ±2 to 3 count uncertainty of the test |
 | 3 | True area is inside the ±1σ error bar about 68% of the time | 68.5% over all four peaks (65.9% to 72.4% for single peaks) |
-| 4 | Accidental coincidence rate matches 2τR₁R₂ | Not done yet |
+| 4 | Accidental coincidence rate matches 2τR₁R₂ | Within 1.3σ in all nine combinations of window and rates |
+| 4 | Subtracting the accidentals recovers the real pairs I put in | 3,610 ± 21 with a 40 ns window; 3,613 put in |
 
 The Step 2 numbers come from one simulated spectrum, using all four peaks. The largest residual is 0.037 keV. Four points are too few to show whether the residuals are really random.
 
@@ -56,6 +57,16 @@ This is easier here than in a real measurement: I knew the true shape because th
 
 ![Straight line and exponential as the fit gets wider](step3_window_test.png)
 
+### Step 4: coincidences
+
+Two detectors "match" when they fire at most τ apart. Some matches are real pairs from one decay. Others are accidentals: unrelated hits that land close together by chance.
+
+1. **Test the formula with no source.** Every match is then an accidental, so the count can be compared directly with 2τR₁R₂. The 2 is there because a match counts if detector 2 fires up to τ before or up to τ after detector 1.
+2. **Turn the source on and subtract.** With the formula tested, I used it to remove the accidentals. The results are averages of 10 simulated runs.
+3. **Choose the window.** I chose 40 ns. It catches about 99% or more of the real pairs with the 5 ns timing blur I simulated, and still does if the blur doubles to 10 ns. A 20 ns window drops to about 84% when the blur doubles. A much wider window lets in more accidentals, and subtracting them leaves their random noise behind.
+
+![Coincidence tests](step4_coincidences.png)
+
 ## Line energies used
 
 | Source | Energy (keV) | Confirmed? |
@@ -73,6 +84,7 @@ Source for the confirmed values: National Nuclear Data Center (NNDC), NuDat 3.0,
 - Step 2 treats the background under each peak as a straight line, although the simulated background is a curve.
 - Peaks are modeled as pure Gaussians.
 - Detectors are idealized: no dead time, no efficiency curve.
+- In Step 4, each gamma has a fixed 3% chance of being seen by each detector, whatever its energy. The rates and the 5 ns timing blur are chosen values, not measurements.
 
 ## Setup
 
@@ -82,9 +94,10 @@ python step1_simulate.py
 python step2_calibrate.py
 python step3_validate.py
 python step3_window_test.py
+python step4_coincidences.py
 ```
 
-Keep the scripts in the same folder, because later steps use earlier ones. Each Step 3 script takes about a minute.
+Keep the scripts in the same folder, because later steps use earlier ones. The Step 3 and 4 scripts take up to about a minute each.
 
 ## Files
 
@@ -98,6 +111,8 @@ Keep the scripts in the same folder, because later steps use earlier ones. Each 
 | `step3_validation.png` | Plot made by `step3_validate.py` |
 | `step3_window_test.py` | Compares two background shapes as the fit gets wider |
 | `step3_window_test.png` | Plot made by `step3_window_test.py` |
+| `step4_coincidences.py` | Simulates two detectors and tests the accidental rate |
+| `step4_coincidences.png` | Plots made by `step4_coincidences.py` |
 | `LOG.md` | What I did, what confused me, and what help I used |
 
 ## Limitations
