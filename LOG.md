@@ -6,8 +6,8 @@
 | 2026-12-21 | 3 h | 1 | Chose a peak width that grows with energy, and agreed to build the peaks in keV. Looked up the line energies. Answered questions on the code. | What a channel is; why the code multiplies by gain; background vs. noise; what `FWHM_K` does | Claude wrote and ran the code and explained it. NNDC NuDat 3.0 for Cs-137 and Co-60; K-40 not confirmed yet |
 | 2026-12-21 | 2 h | 2 | Chose Gaussian fits for the peak positions, `curve_fit` for the line, and comparing with and without K-40. Looked at what a wrong K-40 energy does to the calibration. | What the fit estimates (gain and offset) and what residuals are | Claude wrote and ran the code and explained it |
 | 2026-12-21 | 3 h | 3 | Chose to compare background shapes of different degrees, test all four peaks, take the noise from the fitted curve, and use the exponential for the main result. Predicted that the exponential would beat the straight line at 60 channels on each side. It does win, but only clearly at 300 and 400. | Why the noise should come from the fitted curve instead of the measured counts | Claude wrote and ran the code, explained it, and quizzed me |
-| 2026-12-22 | [ ] h | 4 | Simulated two detectors, tested 2τR₁R₂ with no source, then used it to subtract the accidentals with a source on. Chose a 40 ns window. Predicted that doubling the timing blur would double the 20 ns result; it dropped from about 99% to 84% of the real pairs. | What timing blur does to the number of pairs caught; why the formula has to be tested without the source first | Claude wrote and ran the code, explained it, and quizzed me |
-| [date] | [ ] h | 5 | | | |
+| 2026-12-22 | 1 h | 4 | Simulated two detectors, tested 2τR₁R₂ with no source, then used it to subtract the accidentals with a source on. Chose a 40 ns window. Predicted that doubling the timing blur would double the 20 ns result; it dropped from about 99% to 84% of the real pairs. | What timing blur does to the number of pairs caught; why the formula has to be tested without the source first | Claude wrote and ran the code, explained it, and quizzed me |
+| [date] | 8 h | 5 | | | |
 
 ## Decisions I made
 
