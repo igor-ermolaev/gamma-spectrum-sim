@@ -2,10 +2,10 @@
 
 | Date | Time | Step | What I did | What confused me | Sources and help used |
 |---|---|---|---|---|---|
-| 2026-12-21 | [ ] h | 0 | Planned the project; set up the repo, README, and this log | What the project was measuring. It simulates a measurement, so the true answers are known. | Claude suggested the steps and drafted the README and log |
-| 2026-12-21 | [ ] h | 1 | Chose a peak width that grows with energy, and agreed to build the peaks in keV. Looked up the line energies. Answered questions on the code. | What a channel is; why the code multiplies by gain; background vs. noise; what `FWHM_K` does | Claude wrote and ran the code and explained it. NNDC NuDat 3.0 for Cs-137 and Co-60; K-40 not confirmed yet |
-| 2026-12-21 | [ ] h | 2 | Chose Gaussian fits for the peak positions, `curve_fit` for the line, and comparing with and without K-40. Looked at what a wrong K-40 energy does to the calibration. | What the fit estimates (gain and offset) and what residuals are | Claude wrote and ran the code and explained it |
-| 2026-12-21 | [ ] h | 3 | Chose to compare background shapes of different degrees, test all four peaks, take the noise from the fitted curve, and use the exponential for the main result. Predicted that the exponential would beat the straight line at 60 channels on each side. It does win, but only clearly at 300 and 400. | Why the noise should come from the fitted curve instead of the measured counts | Claude wrote and ran the code, explained it, and quizzed me |
+| 2026-12-21 | 1 h | 0 | Planned the project; set up the repo, README, and this log | What the project was measuring. It simulates a measurement, so the true answers are known. | Claude suggested the steps and drafted the README and log |
+| 2026-12-21 | 3 h | 1 | Chose a peak width that grows with energy, and agreed to build the peaks in keV. Looked up the line energies. Answered questions on the code. | What a channel is; why the code multiplies by gain; background vs. noise; what `FWHM_K` does | Claude wrote and ran the code and explained it. NNDC NuDat 3.0 for Cs-137 and Co-60; K-40 not confirmed yet |
+| 2026-12-21 | 2 h | 2 | Chose Gaussian fits for the peak positions, `curve_fit` for the line, and comparing with and without K-40. Looked at what a wrong K-40 energy does to the calibration. | What the fit estimates (gain and offset) and what residuals are | Claude wrote and ran the code and explained it |
+| 2026-12-21 | 3 h | 3 | Chose to compare background shapes of different degrees, test all four peaks, take the noise from the fitted curve, and use the exponential for the main result. Predicted that the exponential would beat the straight line at 60 channels on each side. It does win, but only clearly at 300 and 400. | Why the noise should come from the fitted curve instead of the measured counts | Claude wrote and ran the code, explained it, and quizzed me |
 | [date] | [ ] h | 4 | | | |
 | [date] | [ ] h | 5 | | | |
 
