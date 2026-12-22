@@ -10,7 +10,7 @@ I'm a high school senior heading into a physics major. I started this to learn t
 
 ## How this was made
 
-Claude (an AI assistant) wrote the code in small pieces. I made the main design choices, changed inputs to see what they did, and was quizzed on what each part does and why. [LOG.md](LOG.md) has the details.
+Claude (an AI assistant) wrote the code in small pieces. I made the main design choices, predicted what some changes would do and then checked the results, and was quizzed on what each part does and why. [LOG.md](LOG.md) has the details.
 
 ## Plan
 
