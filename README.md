@@ -48,7 +48,9 @@ Each peak sits on a background, and the fit has to assume a shape for it. I comp
 - With a narrow fit (25 channels on each side), the straight line and the exponential tie, with an average error bar of 1.73% of the true area. Degrees 2 and 3 give the right areas too, but larger error bars (about 2.2%).
 - With a wide fit around Cs-137 (400 channels on each side), the straight line comes out 60 counts too low and its error bars contain the truth only 56% of the time. The exponential stays accurate.
 
-I used the exponential for the main result because it stays accurate however wide the fit is. This is easier here than in a real measurement: I knew the true shape because the simulation uses it.
+**Why I ran the wide-fit test.** I chose the exponential over the straight line for the main result, but at 25 channels the two tied, so I wanted to check that the choice was well founded. The two shapes only differ when the fit is wide enough for the background to bend inside it. A line can't follow that bend, so the fitted peak area shifts to make up for it. The exponential stays accurate at every width I tried, which supports the choice.
+
+This is easier here than in a real measurement: I knew the true shape because the simulation uses it.
 
 ![Error bar test and background comparison](step3_validation.png)
 

@@ -1,7 +1,19 @@
 """
 Step 3, extra test: does the background shape matter if the fit is wider?
 
-Over a few channels a curve looks straight, so a straight-line background works.
+Why this test exists: Igor chose an exponential background over a straight line
+for Step 3. In the main test (25 channels on each side) the two tied, so that
+test could not show whether the choice was a good one. This one checks it.
+
+How the background shape and the fit width are related: over a few channels a
+curve looks straight, so a straight-line background works. The wider the fit, the
+more the real background bends inside it. A line cannot follow the bend, so the
+fit makes up the difference by changing the peak area. The exponential can follow
+it, so its area stays right at every width.
+
+What it does not show: the simulated background IS an exponential, so the
+exponential was bound to do well here. Real backgrounds can have other shapes.
+
 Here we fit only Cs-137 (it has the most empty space around it), widen the fit,
 and compare a straight line with an exponential.
 

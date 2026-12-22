@@ -9,6 +9,26 @@
 | [date] | [ ] h | 4 | | | |
 | [date] | [ ] h | 5 | | | |
 
+## Decisions I made
+
+Claude laid out the options for most of these, and I picked. Where I didn't give a reason at the time, it says so.
+
+| Step | What I chose | Instead of | Why |
+|---|---|---|---|
+| 0 | Have Claude write the code while I run it, change it, and explain it back | Writing every line myself | Writing it all by hand was too slow for my time limit, and I wanted to focus on understanding what the code does |
+| 1 | A peak width that grows with energy | One width for every peak | It is closer to a real detector. I expected it to cause problems and wanted to learn to deal with them |
+| 1 | Build the peaks in keV | Build them in channels | Claude recommended it and I agreed. No reason of my own recorded |
+| 1 | Mark the K-40 energy as unconfirmed | Use it without saying so | I couldn't find a way to confirm it on the NNDC website |
+| 2 | Find each peak's position with a Gaussian fit | The highest channel, or a weighted average | No reason recorded |
+| 2 | Calibrate with and without K-40 and compare | Only one of the two | To see whether the K-40 energy we use is accurate |
+| 2 | Fit the line with `curve_fit` | `np.polyfit` or `linregress` | No reason recorded |
+| 2 | Use the uncertainty on each peak position in the line fit | Leave it unused | Claude pointed out that it was calculated but never used, and I asked for it to be fixed |
+| 3 | Compare background shapes of different degrees | Only a straight line, or only an exponential | To see which one fits best. In a real analysis I wouldn't know the shape, so I would try several |
+| 3 | Take the noise from the fitted curve | The measured counts, or comparing both | No reason recorded |
+| 3 | Test all four peaks | Only Cs-137 | No reason recorded |
+| 3 | Use the exponential for the main result | The straight line, which Claude recommended | I expected it to be more accurate because it matches the shape better |
+| 3 | Add the wide-fit test | Leave it out | To make sure choosing the exponential over the line was well founded |
+
 ## Bugs and what caused them
 
 | Date | Bug | Cause | How it was found |
