@@ -16,7 +16,7 @@ BLUE, INK, MUTED = "#2a78d6", "#0b0b0b", "#898781"
 
 if __name__ == "__main__":
     plt.rcParams.update({"font.size": 12, "axes.titlesize": 13})
-    fig, ax = plt.subplots(2, 2, figsize=(11, 7.2))
+    fig, ax = plt.subplots(2, 2, figsize=(11, 5.4))
 
     # ---- (a) Step 1: the simulated spectrum
     channels = np.arange(s1.N_CH)
@@ -27,7 +27,7 @@ if __name__ == "__main__":
     a.plot(energy, observed, color=BLUE, lw=0.7, label="simulated counts")
     a.plot(energy, expected, color=INK, lw=1, label="expected (no noise)")
     for (name, E0, _), label, dx in zip(s1.PEAKS, ["Cs-137", "Co-60", "Co-60", "K-40"], [0, 0, 0, 40]):
-        a.text(E0 + dx, expected[np.argmin(abs(energy - E0))] + 45, label, ha="center", fontsize=10)
+        a.text(E0 + dx, expected[np.argmin(abs(energy - E0))] + 50, label, ha="center", fontsize=10)
     a.set_ylim(0, 1000)
     a.set_xlabel("Energy (keV)")
     a.set_ylabel("Counts per channel")

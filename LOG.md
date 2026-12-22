@@ -7,7 +7,7 @@
 | 2026-12-21 | 2 h | 2 | Chose Gaussian fits for the peak positions, `curve_fit` for the line, and comparing with and without K-40. Looked at what a wrong K-40 energy does to the calibration. | What the fit estimates (gain and offset) and what residuals are | Claude wrote and ran the code and explained it |
 | 2026-12-21 | 3 h | 3 | Chose to compare background shapes of different degrees, test all four peaks, take the noise from the fitted curve, and use the exponential for the main result. Predicted that the exponential would beat the straight line at 60 channels on each side. It does win, but only clearly at 300 and 400. | Why the noise should come from the fitted curve instead of the measured counts | Claude wrote and ran the code, explained it, and quizzed me |
 | 2026-12-22 | 1 h | 4 | Simulated two detectors, tested 2τR₁R₂ with no source, then used it to subtract the accidentals with a source on. Chose a 40 ns window. Predicted that doubling the timing blur would double the 20 ns result; it dropped from about 99% to 84% of the real pairs. | What timing blur does to the number of pairs caught; why the formula has to be tested without the source first | Claude wrote and ran the code, explained it, and quizzed me |
-| [date] | 8 h | 5 | | | |
+| 2026-12-22 | 8 h | 5 | Chose the format and plots for the one-page write-up and answered questions about why I did the project, what I trust, what failed, and what I would do next. | | Claude wrote the page from my answers and made the figure and PDF |
 
 ## Decisions I made
 
@@ -32,6 +32,9 @@ Claude laid out the options for most of these, and I picked. Where I didn't give
 | 4 | Subtract accidentals with the formula | A shifted time window, or both methods | No reason recorded |
 | 4 | Test the formula by changing both the window and the rates | Only one of them | No reason recorded |
 | 4 | Use a 40 ns window | 20 ns, or 100 ns and wider | It catches almost all the real pairs at 5 ns of blur and still about 99% at 10 ns, so it is the strongest option overall |
+| 5 | Write it in LaTeX as a one-page PDF | A page on GitHub | No reason recorded |
+| 5 | Show the error bar test for Step 3 | The wide-fit test | No reason recorded |
+| 5 | Show the test of 2τR₁R₂ for Step 4 | The recovered real pairs, or the time peak | No reason recorded |
 
 ## Bugs and what caused them
 

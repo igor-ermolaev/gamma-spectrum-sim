@@ -2,7 +2,9 @@
 
 A from-scratch simulation of a gamma spectrum (Cs-137, Co-60, K-40) used to practice energy calibration, peak fitting, and coincidence counting, and to check each result against a known formula or value.
 
-**Status:** early learning project, in progress. Steps 1 to 4 are done. See the checklist below.
+**Start here:** [one-page write-up (PDF)](writeup/writeup.pdf)
+
+**Status:** all five steps are done. This is an early learning project.
 
 ## Why this exists
 
@@ -18,7 +20,7 @@ Claude (an AI assistant) wrote the code in small pieces. I made the main design 
 - [x] **Step 2: Energy calibration.** Find peaks in channel space, match to known energies, linear fit, check residuals.
 - [x] **Step 3: Peak fitting and validation.** Fit with `scipy.optimize.curve_fit`, repeat on 1,000 simulated spectra, check the fit area is unbiased and the ±1σ interval covers the true value about 68% of the time.
 - [x] **Step 4: Coincidences.** Two Poisson detectors plus a cascade source; check the accidental rate against 2τR₁R₂.
-- [ ] **Step 5: Write-up.** One page, four plots, what I validated, and what failed first.
+- [x] **Step 5: Write-up.** One page, four plots, what I validated, and what failed first.
 
 ## Results so far
 
@@ -95,6 +97,7 @@ python step2_calibrate.py
 python step3_validate.py
 python step3_window_test.py
 python step4_coincidences.py
+python step5_figure.py
 ```
 
 Keep the scripts in the same folder, because later steps use earlier ones. The Step 3 and 4 scripts take up to about a minute each.
@@ -113,6 +116,8 @@ Keep the scripts in the same folder, because later steps use earlier ones. The S
 | `step3_window_test.png` | Plot made by `step3_window_test.py` |
 | `step4_coincidences.py` | Simulates two detectors and tests the accidental rate |
 | `step4_coincidences.png` | Plots made by `step4_coincidences.py` |
+| `step5_figure.py` | Makes the four-plot figure for the write-up |
+| `writeup/` | The one-page write-up: PDF, LaTeX source, and figure |
 | `LOG.md` | What I did, what confused me, and what help I used |
 
 ## Limitations
