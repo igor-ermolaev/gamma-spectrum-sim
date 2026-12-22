@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{graphicx,amsmath,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+% Red text marks what only you can write. Replace each \yours{...}.
+\newcommand{\yours}[1]{\textcolor{red}{[#1]}}
+\newcommand{\head}[1]{\textbf{#1}\enspace}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Simulating and checking a gamma-ray measurement}\\[3pt]
+Igor Ermolaev \quad December 2026 \quad
+\url{https://github.com/igor-ermolaev/gamma-spectrum-sim}
+\end{center}
+
+\head{Goal.} In a real measurement you never know the true answer, so it is hard to tell
+whether an analysis works. Here I simulated the data, so the true values are known, and
+tested whether the analysis recovers them.
+\yours{One sentence: why you wanted to do this project.}
+
+\head{Method.} The simulated spectrum has four gamma lines (Cs-137, two from Co-60, and
+K-40) on a smooth background, with Poisson noise (a). I calibrated channels to energy by
+fitting the four peak positions (b), then fitted peak areas on 1,000 simulated spectra to test
+the error bars (c). Finally I simulated two detectors and counted coincidences: hits in
+both detectors at most a time $\tau$ apart (d).
+
+\begin{center}
+\includegraphics[width=0.93\textwidth]{figure.pdf}
+\end{center}
+
+\head{What I validated.}
+\textbf{Calibration:} the fit gives a gain of $0.80004 \pm 0.00007$ keV/channel and an offset of
+$4.965 \pm 0.088$ keV. The true values are 0.8 and 5.0.
+\textbf{Peak areas:} the average fitted area is within 2 counts of the true area for every peak
+(true areas 3,000 to 6,000), and the true area is inside the $\pm1\sigma$ error bar 68.5\% of the
+time, where 68.3\% is ideal.
+\textbf{Coincidences:} with no source, every coincidence is accidental, and the rate agrees with
+$2\tau R_1 R_2$ within $1.3\sigma$ in all nine settings tested. With a source added, subtracting this
+rate recovers $3610 \pm 21$ real pairs with a 40 ns window; 3,613 were put in.
+
+\head{What failed first.}
+(1) One calibration fit gave an offset error bar of $\pm0.004$ keV while missing the true value by
+0.055 keV. The fit was ignoring the uncertainty on each peak position; using it gives $\pm0.096$ keV.
+(2) The peak fits gave a $\chi^2$ per degree of freedom about 3\% too high until the noise estimate
+was repeated once more.
+(3) The first run with a source came out about 160 pairs low. Repeating it 140 times showed that was
+chance, so the result is now an average of 10 runs.
+\yours{One sentence: which of these taught you the most, and why.}
+
+\head{Limits.} The peaks are perfect Gaussians, the background is a smooth exponential, and the
+detectors have no dead time. I fitted the background with the same shape I used to simulate it, which
+is not possible with real data. The K-40 energy (1460.820 keV) still needs to be confirmed; the
+others are from NNDC NuDat 3.0.
+\yours{One sentence: what you would do next with a real detector.}
+
+\head{How this was made.} Claude (an AI assistant) wrote the code and the first draft of this page. I made
+the main design choices, and predicted what some changes would do and checked the results.
+\yours{Once you have rewritten this page, say so here.} The log in the repository lists each decision.
+
+\end{document}
